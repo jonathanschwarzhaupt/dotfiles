@@ -3,7 +3,8 @@
   "packages": [
     "npm:pi-claude-subscription@0.2.4",
     "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
-    "npm:@juicesharp/rpiv-web-tools@2.16.0"
+    "npm:@juicesharp/rpiv-web-tools@2.16.0",
+    "npm:pi-paster@0.2.3"
   ],
   "lastChangelogVersion": "1.10.0"
 }
