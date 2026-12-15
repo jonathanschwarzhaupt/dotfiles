@@ -10,7 +10,7 @@ This setup is designed to quickly configure a consistent development environment
 
 - **`dot_config/`** - Configuration files managed by chezmoi (the `dot_` prefix represents the actual `.config/` directory)
   - `mise/` - Tool version management configuration
-  - `nvim/` - Neovim configuration with LazyVim setup
+  - `nvim/` - Neovim configuration with AstroNvim setup
 - **Setup script** - Automated installation and configuration script executed as postCreateCommand
 
 ## Tools & Configuration
@@ -18,11 +18,11 @@ This setup is designed to quickly configure a consistent development environment
 **Development Tools** (managed via mise):
 - Core utilities: `bat`, `fzf`, `lsd`, `ripgrep`
 - Git tooling: `lazygit`
-- Editor: `neovim` with custom LazyVim configuration
+- Editor: `neovim` with custom AstroNvim configuration
 - Dotfiles management: `chezmoi`
 
 **Neovim Setup**:
-- LazyVim-based configuration
+- AstroNvim-based configuration
 - Tokyo Night Storm colorscheme
 - Language support for JSON, TOML, YAML, and Markdown
 - Custom plugins and disabled components for a streamlined experience
@@ -72,6 +72,20 @@ chezmoi apply                  # write the changes to the home directory
 ```
 
 `chezmoi update` does the pull and apply in one step, without the preview.
+
+### 4. Update tools and Neovim plugins
+
+```bash
+mise outdated                              # show stale tool installs
+mise up                                    # upgrade all tools to the newest version their pin allows
+nvim --headless "+Lazy! update" +qa        # update Neovim plugins (incl. AstroNvim patch/minor releases)
+chezmoi re-add ~/.config/nvim/lazy-lock.json   # sync the updated plugin lockfile back into the repo
+```
+
+For a new AstroNvim **major** version (e.g. v7 → v8): check the migration guide at
+<https://docs.astronvim.com/configuration/v7_migration/> (adjust version in URL), bump the pin
+`version = "^7"` in `dot_config/nvim/lua/lazy_setup.lua`, then `chezmoi apply` and run the
+plugin update above. Commit and push as usual afterwards.
 
 ## Templates and secrets
 
