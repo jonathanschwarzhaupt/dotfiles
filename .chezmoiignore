@@ -1,2 +1,14 @@
 setup
 README.md
+
+# pi: credentials, state and local-only notes
+.pi/agent/auth.json
+.pi/agent/mcp-auth.json
+.pi/agent/models-store.json
+.pi/agent/sessions
+.pi/agent/npm
+.pi/agent/git
+.pi/ROADMAP.md
+.pi/agent/claude-sdk
+.pi/agent/mcp.json
+.pi/agent/themes/omarchy-system.json
