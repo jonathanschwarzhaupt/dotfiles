@@ -100,7 +100,15 @@ alias z=zed
 alias k=kubectl
 alias gp="git pull"
 alias gs="git status"
-alias lg=lazygit
+# lazygit: cd into the repo or worktree lazygit was in on quit (q); shift+Q quits without cd
+lg() {
+  local newdir_file="${XDG_STATE_HOME:-$HOME/.local/state}/lazygit/newdir"
+  mkdir -p "${newdir_file%/*}"
+  LAZYGIT_NEW_DIR_FILE="$newdir_file" lazygit "$@"
+  if [[ -f $newdir_file ]]; then
+    cd "$(<"$newdir_file")" && rm -f "$newdir_file"
+  fi
+}
 alias tf=terraform
 
 if command -v bat > /dev/null ; then
