@@ -43,6 +43,10 @@ because they collide with `rpiv-web-tools`, which also works on non-Omarchy mach
 | rex-worktrunk plugin | `.chezmoiexternals/rex-worktrunk.toml`, pinned commit | `Ctrl+Space g` switch/create, `Ctrl+Space d` remove. Needs **Remote control** and **Allow script prompts** for the host in rex-rune. |
 | `~/.config/rex/init.lua` | `dot_config/rex/init.lua` | Loads the plugin and its keys. |
 
+Repo setup on create: `.config/wt.toml` (medipulse-transaction-classifier, PR #165) links `.env*` from the main checkout
+and runs `uv sync` in the background. `wt step copy-ignored` is avoided on purpose: it would copy banking data.
+The Rex skill stub (`~/.agents/skills/rex`, linked into `~/.claude/skills`) only deploys where `rex` is installed.
+
 Flow: Rex/worktrunk creates the worktree and its session, start `pi` inside; Superpowers sees the
 linked worktree and does not create another. A new worktree installs the project's Pi packages on first start.
 
@@ -114,5 +118,4 @@ Then bump the tag in `modify_private_settings.json` and in each repo's `.pi/sett
 - **roborev**: continuous local review of every commit; would sit at the same git-hook layer as the docs gate.
 - **agentsview**: session and token analytics across harnesses.
 - **kata**: agent-native issue tracker; compare with Linear-for-humans before adopting.
-- **worktrunk hooks**: automate the worktree setup (`.env` links, `uv sync`) with a post-create hook; `wt step copy-ignored` shares `.venv` on btrfs.
 - **`rex skill setup`**: Rex's own skill and hooks so agents know their Rex session; check what it installs first.
