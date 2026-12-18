@@ -13,3 +13,4 @@ aws = { version = "latest", symlink_bins = "true" }
 vim = "latest"
 "github:duckdb/duckdb" = "2"
 hunk = { version = "latest", minimum_release_age = "0s", lazy = true }
+worktrunk = "latest"
