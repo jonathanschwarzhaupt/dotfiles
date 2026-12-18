@@ -60,6 +60,18 @@ Undo: `sudo pacman -Rns rex-rune-bin worktrunk`, remove `/etc/pacman.d/rex-linux
 `sudo pacman-key --delete 4BC4B85F4AF37FA0D834B0B52B192F3817340BAB`, `rex server uninstall`,
 delete `dot_config/rex/` and `.chezmoiexternals/rex-worktrunk.toml`.
 
+## New machine
+
+1. Unlock 1Password (`op signin`), then `chezmoi init --apply` (or `chezmoi update`). mise installs the tools, wt included.
+2. Pi: Omarchy ships it (pacman). macOS: `curl -fsSL https://pi.dev/install.sh | sh`. NixOS: Pi's flake.
+3. `claude`, then `/login`. pi-claude-subscription uses Claude Code's login.
+4. Gemini: `pi`, then `/login`, or put the `!op read ...` line into `~/.pi/agent/auth.json` (not in chezmoi).
+5. Rex: check `rex version` in a terminal, then `chezmoi apply` again so the Rex skill deploys.
+   In the client: Remote control and Allow script prompts for the local host.
+6. New project: `cd` into it, `pi`, `/skill:setting-up-a-project`. The skill writes `.pi/settings.json`,
+   the Superpowers section in `AGENTS.md`, `CLAUDE.md`, `.config/wt.toml` and `.gitignore` lines, after you approve the diff.
+   macOS note: `~/.zprofile` gets mise's shims (modify script), because Rex plugins run `wt` in a login zsh.
+
 ## How Superpowers behaves with my rules
 
 - Small, clear change: no brainstorming, spec or plan. TDD, verification and a feature branch

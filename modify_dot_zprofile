@@ -1,0 +1,8 @@
+#!/bin/sh
+# chezmoi modify_ script for ~/.zprofile: keep what is there, add mise's shims once.
+# A login zsh (zsh -lc, which Rex plugins use) does not read ~/.zshrc, so mise tools were missing there.
+marker='# mise shims for login shells (chezmoi)'
+content=$(cat)
+[ -n "$content" ] && printf '%s\n' "$content"
+case "$content" in *"$marker"*) exit 0 ;; esac
+printf '\n%s\n%s\n' "$marker" '[ -x "$HOME/.local/bin/mise" ] && eval "$("$HOME/.local/bin/mise" activate zsh --shims)"'
