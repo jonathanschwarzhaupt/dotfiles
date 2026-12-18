@@ -1,0 +1,7 @@
+# rex-worktrunk: git worktree pickers for Rex (https://github.com/haxybaxy/rex-worktrunk).
+# Pinned to the reviewed commit. To update: review the diff, then change the hash.
+[".config/rex/rex-worktrunk"]
+type = "archive"
+url = "https://github.com/haxybaxy/rex-worktrunk/archive/70b5b7df46b20ff0286f0e876f2c855b05425162.tar.gz"
+exact = true
+stripComponents = 1

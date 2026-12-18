@@ -33,6 +33,29 @@ Omarchy adds its own pieces (not mine, not in chezmoi): `~/.pi/agent/extensions/
 `~/.pi/agent/skills/omarchy-*`. Its `web_search`/`web_fetch` are disabled in the settings template
 because they collide with `rpiv-web-tools`, which also works on non-Omarchy machines.
 
+## Rex, rex-rune and worktrees (test drive since 2026-12-18)
+
+| Piece | Where | Notes |
+|---|---|---|
+| Rex server 1.0.1 | pacman `[rex]` (`/etc/pacman.d/rex.conf`) | Personal server: `rex server install` = user socket + lingering. Restores Pi sessions after a restart (built-in rule). |
+| rex-rune 0.23.0 (unofficial Linux client) | pacman `[rex-linux]` (`/etc/pacman.d/rex-linux.conf`), key `4BC4B85F4AF37FA0D834B0B52B192F3817340BAB` locally signed | Updates via `omarchy update`; its in-app updater asks for the admin password each time. Replace with the official client when Superlogical ships one. |
+| worktrunk (`wt`) | Arch `extra` | Creates worktrees next to the repo: `../<repo>.<branch>`. |
+| rex-worktrunk plugin | `.chezmoiexternals/rex-worktrunk.toml`, pinned commit | `Ctrl+Space g` switch/create, `Ctrl+Space d` remove. Needs **Remote control** and **Allow script prompts** for the host in rex-rune. |
+| `~/.config/rex/init.lua` | `dot_config/rex/init.lua` | Loads the plugin and its keys. |
+
+Flow: Rex/worktrunk creates the worktree and its session, start `pi` inside; Superpowers sees the
+linked worktree and does not create another. A new worktree installs the project's Pi packages on first start.
+
+`/etc` is not in chezmoi. `omarchy refresh pacman` and `omarchy channel set` overwrite `/etc/pacman.conf`
+and drop both Include lines; the packages then stop updating without notice. Fix:
+
+    echo 'Include = /etc/pacman.d/rex.conf' | sudo tee -a /etc/pacman.conf
+    echo 'Include = /etc/pacman.d/rex-linux.conf' | sudo tee -a /etc/pacman.conf
+
+Undo: `sudo pacman -Rns rex-rune-bin worktrunk`, remove `/etc/pacman.d/rex-linux.conf` and its Include line,
+`sudo pacman-key --delete 4BC4B85F4AF37FA0D834B0B52B192F3817340BAB`, `rex server uninstall`,
+delete `dot_config/rex/` and `.chezmoiexternals/rex-worktrunk.toml`.
+
 ## How Superpowers behaves with my rules
 
 - Small, clear change: no brainstorming, spec or plan. TDD, verification and a feature branch
@@ -91,4 +114,5 @@ Then bump the tag in `modify_private_settings.json` and in each repo's `.pi/sett
 - **roborev**: continuous local review of every commit; would sit at the same git-hook layer as the docs gate.
 - **agentsview**: session and token analytics across harnesses.
 - **kata**: agent-native issue tracker; compare with Linear-for-humans before adopting.
-- **Rex**: installed (1.0.1); check its worktree story (rex-worktrunk) against the "session layer creates worktrees" rule.
+- **worktrunk hooks**: automate the worktree setup (`.env` links, `uv sync`) with a post-create hook; `wt step copy-ignored` shares `.venv` on btrfs.
+- **`rex skill setup`**: Rex's own skill and hooks so agents know their Rex session; check what it installs first.
