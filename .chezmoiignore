@@ -1,5 +1,6 @@
 setup
 README.md
+docs
 
 # pi: credentials, state and local-only notes
 .pi/agent/auth.json
@@ -12,3 +13,5 @@ README.md
 .pi/agent/claude-sdk
 .pi/agent/mcp.json
 .pi/agent/themes/omarchy-system.json
+.pi/agent/trust.json
+.pi/agent/tmp

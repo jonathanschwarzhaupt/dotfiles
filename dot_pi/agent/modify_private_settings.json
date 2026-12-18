@@ -1,0 +1,15 @@
+{{/* chezmoi:modify-template */}}
+{{- /* Owns only "theme", "packages" and "extensions". Pi writes its own keys (changelog versions) and keeps them. */ -}}
+{{- $s := dict -}}
+{{- if .chezmoi.stdin }}{{ $s = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $packages := list
+      "npm:pi-claude-subscription@0.2.4"
+      "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
+      "npm:@juicesharp/rpiv-web-tools@2.16.0"
+      "npm:pi-paster@0.2.3"
+      (dict "source" "git:github.com/obra/superpowers@v7.1.0" "skills" (list) "extensions" (list)) -}}
+{{- $s = setValueAtPath "theme" "light/dark" $s -}}
+{{- $s = setValueAtPath "packages" $packages $s -}}
+{{- /* Omarchy links its own web_search/web_fetch, which collide with rpiv-web-tools (portable to non-Omarchy machines). No-op where the paths do not exist. */ -}}
+{{- $s = setValueAtPath "extensions" (list "-extensions/omarchy/extensions/web-search.ts" "-extensions/omarchy/extensions/web-fetch.ts") $s -}}
+{{ toPrettyJson $s }}
