@@ -1,6 +1,9 @@
 [".local/bin/mise"]
 type = "file"
 executable = true
+# chezmoi owns this binary: re-download weekly, or it stays on the first cached build forever
+# (mise self-update would be reverted on the next apply)
+refreshPeriod = "168h"
 {{ if eq .chezmoi.os "darwin" -}}
 url = "https://mise.jdx.dev/mise-latest-macos-{{ .chezmoi.arch }}"
 {{ else -}}
