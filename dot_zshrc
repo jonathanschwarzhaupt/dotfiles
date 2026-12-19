@@ -36,6 +36,11 @@ fi
 
 export LANG="en_US.UTF-8"
 
+# Rancher Desktop (macOS) docker/kubectl; set Rancher's PATH mode to Manual so it leaves this file alone
+if [[ -d "$HOME/.rd/bin" ]]; then
+  path=("$HOME/.rd/bin" $path)
+fi
+
 
 # ~~~~~~~~~~~~~~~ Mise ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -66,6 +71,11 @@ fi
 
 if command -v mise > /dev/null ; then
   source <(mise completion zsh)
+fi
+
+# worktrunk: the wt wrapper lets `wt switch` cd the shell, and adds completions
+if command -v wt > /dev/null ; then
+  eval "$(wt config shell init zsh)"
 fi
 
 
