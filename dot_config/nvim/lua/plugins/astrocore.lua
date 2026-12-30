@@ -8,6 +8,10 @@ return {
   "AstroNvim/astrocore",
   ---@type AstroCoreOpts
   opts = {
+    -- Disable legacy astrocommunity.pack.sql LspAttach autocmd (sqls.nvim removed lua/sqls/init.lua in favor of lsp/sqls.lua)
+    autocmds = {
+      sqls_attach = false,
+    },
     -- Configure core features of AstroNvim
     features = {
       large_buf = { size = 1024 * 256, lines = 10000 }, -- set global limits for large files for disabling features like treesitter
